@@ -36,8 +36,6 @@
     max-width:880px; margin:0 auto;
     padding:36px 20px 80px;
   }
-
-  /* HEADER */
   header {
     display:flex; align-items:center; gap:18px;
     margin-bottom:40px; padding-bottom:24px;
@@ -60,8 +58,6 @@
     font-size:11px; font-weight:700;
     padding:8px 18px; letter-spacing:1.5px; text-align:center; line-height:1.8;
   }
-
-  /* SECTION TITLE */
   .section-title{
     font-size:11px; font-weight:700; letter-spacing:3px;
     text-transform:uppercase; color:var(--accent2);
@@ -70,8 +66,6 @@
   }
   .section-title::after{content:'';flex:1;height:1px;background:var(--border);}
   .section-title .en{color:var(--muted);font-weight:400;font-size:10px;}
-
-  /* CARD */
   .card{
     background:var(--surface); border:1px solid var(--border);
     padding:28px; margin-bottom:24px;
@@ -79,12 +73,8 @@
   }
   .card::before{content:'';position:absolute;top:0;right:0;width:4px;height:36px;background:var(--accent);}
   @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-
-  /* FORM GRID */
   .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
   .form-grid .full{grid-column:1/-1;}
-
-  /* FIELD */
   .field{display:flex;flex-direction:column;gap:5px;}
   .field label{font-size:12px;font-weight:700;color:var(--ink);line-height:1.5;}
   .field label .ar{display:block;}
@@ -106,8 +96,6 @@
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230d0d0d' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
     background-repeat:no-repeat; background-position:left 13px center; padding-left:34px;
   }
-
-  /* AUTOCOMPLETE */
   .ac-wrap{position:relative;}
   .ac-list{
     position:absolute;top:100%;right:0;left:0;z-index:200;
@@ -118,8 +106,6 @@
   .ac-list div{padding:10px 14px;font-size:14px;cursor:pointer;transition:background .15s;}
   .ac-list div:hover{background:#fdf7ea;}
   .ac-list .hl{font-weight:700;color:var(--accent2);}
-
-  /* ITEMS */
   .items-header{
     display:grid; grid-template-columns:2fr 110px 130px 36px;
     gap:10px; margin-bottom:8px;
@@ -160,8 +146,6 @@
     cursor:pointer; letter-spacing:1px; transition:background .2s; margin-top:4px;
   }
   .add-row-btn:hover{background:#fdf7ea;}
-
-  /* ACTION ROW */
   .action-row{
     display:flex; gap:12px; flex-wrap:wrap;
     align-items:center; justify-content:space-between; margin-top:8px;
@@ -182,40 +166,7 @@
   .btn-primary span{position:relative;z-index:1;}
   .btn-excel{background:#1d6f42;color:#fff;}
   .btn-excel:hover{opacity:.85;}
-  .btn-sheets{background:var(--accent2);color:#fff;}
-  .btn-sheets:hover{opacity:.85;}
-
-  /* GOOGLE SHEETS PANEL */
-  .sheets-panel{
-    background:#eef4ff; border:1.5px solid #bed0f0;
-    padding:22px 26px; margin-bottom:24px; display:none;
-  }
-  .sheets-panel.open{display:block;}
-  .sheets-panel h3{font-size:13px;font-weight:700;color:var(--accent2);margin-bottom:12px;letter-spacing:1px;}
-  .sheets-panel ol{font-size:12px;color:#334;line-height:2.2;padding-right:18px;margin-bottom:14px;}
-  .sheets-panel code{
-    display:block; background:#fff; padding:10px 12px;
-    margin:6px 0; font-size:11px;
-    border:1px solid #cce; font-family:monospace; line-height:1.8;
-    word-break:break-all;
-  }
-  .url-row{display:flex;gap:10px;}
-  .url-row input{
-    flex:1; padding:9px 12px; border:1.5px solid #bed0f0;
-    font-size:13px; font-family:monospace; outline:none; border-radius:0; background:#fff;
-  }
-  .url-row input:focus{border-color:var(--accent2);}
-  .btn-save-url{
-    background:var(--accent2); color:#fff; border:none;
-    padding:9px 20px; font-family:'Cairo',sans-serif;
-    font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap;
-  }
-  .sheets-status{font-size:12px;margin-top:8px;font-weight:600;}
-
-  /* BOTTOM NOTE */
   .bottom-note{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;}
-
-  /* TOAST */
   .toast{
     position:fixed; bottom:28px; left:50%;
     transform:translateX(-50%) translateY(120px);
@@ -227,7 +178,6 @@
   .toast.show{transform:translateX(-50%) translateY(0);}
   .toast.success{background:var(--success);}
   .toast.error{background:var(--danger);}
-
   @media(max-width:620px){
     .form-grid{grid-template-columns:1fr;}
     .form-grid .full{grid-column:1;}
@@ -242,7 +192,6 @@
 <body>
 <div class="page-wrapper">
 
-  <!-- HEADER -->
   <header>
     <div class="logo-box"><span>PP</span></div>
     <div class="header-text">
@@ -252,38 +201,12 @@
     <div class="header-badge">طلب تسعير<br><small style="font-weight:300;letter-spacing:1px;font-size:10px">Pricing Request</small></div>
   </header>
 
-  <!-- SHEETS PANEL -->
-  <div class="sheets-panel" id="sheetsPanel">
-    <h3>🔗 ربط Google Sheets — Google Sheets Integration</h3>
-    <ol>
-      <li>افتح <strong>Google Sheets</strong> وأنشئ spreadsheet جديد / Open Google Sheets and create a new spreadsheet</li>
-      <li>من القائمة: <strong>Extensions → Apps Script</strong></li>
-      <li>احذف الكود الموجود والصق هذا الكود / Paste this code:<br>
-        <code>function doPost(e){
-  var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var d=JSON.parse(e.postData.contents);
-  s.appendRow([d.date,d.orderNo,d.client,d.rep,d.item,d.qty,d.unit,d.notes]);
-  return ContentService.createTextOutput("OK");
-}</code>
-      </li>
-      <li>اضغط <strong>Deploy → New Deployment</strong> → Web App → Execute as: Me → Who has access: <strong>Anyone</strong> → Deploy</li>
-      <li>انسخ الـ Web App URL والصقه أدناه / Copy the Web App URL and paste below:</li>
-    </ol>
-    <div class="url-row">
-      <input type="url" id="sheetsUrl" placeholder="https://script.google.com/macros/s/...">
-      <button class="btn-save-url" onclick="saveSheetUrl()">حفظ / Save</button>
-    </div>
-    <div class="sheets-status" id="sheetsStatus"></div>
-  </div>
-
   <form id="quoteForm" novalidate>
 
-    <!-- SECTION: ORDER INFO -->
     <div class="section-title">بيانات الطلب <span class="en">/ Order Information</span></div>
     <div class="card">
       <div class="form-grid">
 
-        <!-- 1. Date -->
         <div class="field">
           <label>
             <span class="ar"><span class="req">* </span>التاريخ</span>
@@ -292,7 +215,6 @@
           <input type="date" id="orderDate" required>
         </div>
 
-        <!-- 4. Order Number -->
         <div class="field">
           <label>
             <span class="ar"><span class="req">* </span>رقم الطلب</span>
@@ -301,7 +223,6 @@
           <input type="text" id="orderNo" placeholder="مثال: ORD-2024-001" required>
         </div>
 
-        <!-- 2. Client Name (autocomplete) -->
         <div class="field full">
           <label>
             <span class="ar"><span class="req">* </span>اسم العميل</span>
@@ -313,7 +234,6 @@
           </div>
         </div>
 
-        <!-- 3. Sales Rep -->
         <div class="field full">
           <label>
             <span class="ar"><span class="req">* </span>اسم المندوب</span>
@@ -325,7 +245,6 @@
       </div>
     </div>
 
-    <!-- SECTION: ITEMS -->
     <div class="section-title">الأصناف <span class="en">/ Items</span></div>
     <div class="card">
       <div class="items-header">
@@ -335,12 +254,9 @@
         <span></span>
       </div>
       <div id="itemRows"></div>
-      <button type="button" class="add-row-btn" id="addItemBtn">
-        + إضافة صنف / Add Item
-      </button>
+      <button type="button" class="add-row-btn" id="addItemBtn">+ إضافة صنف / Add Item</button>
     </div>
 
-    <!-- SECTION: NOTES -->
     <div class="section-title">ملاحظات <span class="en">/ Notes</span></div>
     <div class="card">
       <div class="field">
@@ -352,15 +268,11 @@
       </div>
     </div>
 
-    <!-- ACTIONS -->
     <div class="action-row">
       <p class="bottom-note">🔒 بياناتك محمية / Your data is secure</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button type="button" class="btn btn-excel" onclick="exportExcel()">
           <span>📊</span><span>تصدير Excel / Export Excel</span>
-        </button>
-        <button type="button" class="btn btn-sheets" onclick="toggleSheets()">
-          <span>🔗</span><span>Google Sheets</span>
         </button>
         <button type="submit" class="btn btn-primary">
           <span>حفظ وإرسال / Save &amp; Send</span>
@@ -371,13 +283,14 @@
   </form>
 </div>
 
-<!-- TOAST -->
 <div class="toast" id="toast"><span id="toastMsg"></span></div>
 
 <script>
+// ─── GOOGLE SHEETS URL ثابت ───────────────────
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbw7K9cNSjO0rotCn3yHsXleqdF8p0CaoV0YatWBoKFSpP37Iupmd3fTqBdcfPDw49yOQw/exec";
+
 // ─── STORAGE HELPERS ───────────────────────────
 const CLIENTS_KEY = 'propack_clients_v2';
-const SHEET_URL_KEY = 'propack_sheet_url';
 
 function getClients() {
   try { return JSON.parse(localStorage.getItem(CLIENTS_KEY) || '[]'); }
@@ -491,7 +404,6 @@ function validate(d){
   return true;
 }
 
-// clear errors on type
 document.querySelectorAll('input,select').forEach(el => {
   el.addEventListener('input', () => el.classList.remove('error'));
 });
@@ -503,31 +415,50 @@ document.getElementById('quoteForm').addEventListener('submit', async function(e
   if (!validate(d)) return;
   saveClientName(d.client);
 
-  const sheetUrl = localStorage.getItem(SHEET_URL_KEY);
-  if (sheetUrl){
-    showToast('⏳ جارٍ الإرسال لـ Google Sheets…', '');
-    const rows = d.items.length ? d.items : [{name:'',qty:'',unit:''}];
-    for (let i=0; i<rows.length; i++){
-      try {
-        await fetch(sheetUrl, {
-          method:'POST', mode:'no-cors',
-          headers:{'Content-Type':'application/json'},
-          body: JSON.stringify({
-            date:    i===0 ? d.date    : '',
-            orderNo: i===0 ? d.orderNo : '',
-            client:  i===0 ? d.client  : '',
-            rep:     i===0 ? d.rep     : '',
-            item:    rows[i].name,
-            qty:     rows[i].qty,
-            unit:    rows[i].unit,
-            notes:   i===0 ? d.notes   : '',
-          })
-        });
-      } catch(_){}
+  showToast('⏳ جارٍ الإرسال لـ Google Sheets…', '');
+
+  const rows = d.items.length ? d.items : [{name:'',qty:'',unit:''}];
+  let success = true;
+
+  for (let i=0; i<rows.length; i++){
+    try {
+      await fetch(SHEET_URL, {
+        method:'POST',
+        mode:'no-cors',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          date:    i===0 ? d.date    : '',
+          orderNo: i===0 ? d.orderNo : '',
+          client:  i===0 ? d.client  : '',
+          rep:     i===0 ? d.rep     : '',
+          item:    rows[i].name,
+          qty:     rows[i].qty,
+          unit:    rows[i].unit,
+          notes:   i===0 ? d.notes   : '',
+        })
+      });
+    } catch(err){
+      success = false;
     }
+  }
+
+  if(success){
     showToast('✔ تم الإرسال إلى Google Sheets بنجاح!', 'success');
+    // reset form
+    document.getElementById('clientName').value = '';
+    document.getElementById('repName').value = '';
+    document.getElementById('orderNo').value = '';
+    document.getElementById('notes').value = '';
+    itemRowsEl.innerHTML = '';
+    rowId = 0;
+    addItemRow();
+    // reset date to today
+    const dd = new Date();
+    const pad = n => String(n).padStart(2,'0');
+    document.getElementById('orderDate').value =
+      `${dd.getFullYear()}-${pad(dd.getMonth()+1)}-${pad(dd.getDate())}`;
   } else {
-    showToast('✔ تم حفظ الطلب / Request saved', 'success');
+    showToast('⚠ تأكدي من الاتصال بالإنترنت وحاولي مجدداً', 'error');
   }
 });
 
@@ -552,42 +483,14 @@ function exportExcel(){
       i===0 ? d.notes   : ''
     ]);
   });
-
   const ws = XLSX.utils.aoa_to_sheet(rows);
   ws['!cols'] = [{wch:14},{wch:16},{wch:24},{wch:20},{wch:28},{wch:10},{wch:16},{wch:32}];
   ws['!rtl'] = true;
-
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, 'طلب تسعير');
   const fname = `ProPack_${d.orderNo||'Quote'}_${d.date||'export'}.xlsx`;
   XLSX.writeFile(wb, fname);
   showToast('📊 تم تصدير ملف Excel بنجاح!', 'success');
-}
-
-// ─── SHEETS PANEL ───────────────────────────────
-function toggleSheets(){
-  const p = document.getElementById('sheetsPanel');
-  p.classList.toggle('open');
-  if (p.classList.contains('open')){
-    const saved = localStorage.getItem(SHEET_URL_KEY)||'';
-    document.getElementById('sheetsUrl').value = saved;
-    if (saved) {
-      document.getElementById('sheetsStatus').textContent = '✔ URL محفوظ / URL saved';
-      document.getElementById('sheetsStatus').style.color = 'var(--success)';
-    }
-    p.scrollIntoView({behavior:'smooth',block:'nearest'});
-  }
-}
-function saveSheetUrl(){
-  const val = document.getElementById('sheetsUrl').value.trim();
-  const st  = document.getElementById('sheetsStatus');
-  if (!val.startsWith('https://script.google.com')){
-    st.textContent = '⚠ الرابط غير صحيح — يجب أن يبدأ بـ script.google.com';
-    st.style.color = 'var(--danger)'; return;
-  }
-  localStorage.setItem(SHEET_URL_KEY, val);
-  st.textContent = '✔ تم الحفظ بنجاح / Saved successfully';
-  st.style.color = 'var(--success)';
 }
 
 // ─── TOAST ──────────────────────────────────────
